@@ -61,7 +61,12 @@ def main():
                 print(f"[warn] 跳过缺失模板 {tpl_path}")
                 continue
             html = fill_html(tpl_path.read_text(encoding="utf-8"), slots, photo_uri)
-            page = browser.new_page(viewport={"width": 1080, "height": 1620}, device_scale_factor=1)
+            # 模板可用 <meta name="canvas" content="WxH"> 声明画布尺寸，默认竖版 1080x1620
+            cw, ch = 1080, 1620
+            mc = re.search(r'<meta\s+name="canvas"\s+content="(\d+)x(\d+)"', html)
+            if mc:
+                cw, ch = int(mc.group(1)), int(mc.group(2))
+            page = browser.new_page(viewport={"width": cw, "height": ch}, device_scale_factor=1)
             page.set_content(html, wait_until="networkidle")
             outfile = outdir / f"{i}_{m['id']}.png"
             page.screenshot(path=str(outfile), full_page=True)

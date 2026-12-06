@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="canvas" content="1080x720">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@700;900&display=swap');
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { width:1080px; height:720px; overflow:hidden; font-family:'Noto Sans SC','PingFang SC',sans-serif; position:relative; background:#000; }
+  .bg { position:absolute; inset:0; }
+  .bg img { width:100%; height:100%; object-fit:cover; object-position:center; }
+
+  /* 左侧文字列：严格控制在 x<600，避开右侧人物 */
+  .col { position:absolute; left:64px; top:0; width:520px; height:100%; }
+
+  .kicker { position:absolute; top:64px; left:0; width:520px; font-size:22px; font-weight:500; color:#C9A961; letter-spacing:5px; }
+  .kicker::before { content:''; display:inline-block; width:38px; height:2px; background:#C9A961; vertical-align:middle; margin-right:16px; }
+
+  .title { position:absolute; top:168px; left:0; width:520px; font-family:'Noto Serif SC','Songti SC',serif; font-weight:900; font-size:150px; line-height:1.05; color:#F5F2EC; letter-spacing:14px; }
+
+  .role { position:absolute; top:352px; left:2px; width:520px; font-size:30px; font-weight:400; color:#D8D3CB; letter-spacing:3px; }
+
+  .rule { position:absolute; top:414px; left:2px; width:72px; height:2px; background:#C9A961; }
+
+  .line { position:absolute; top:442px; left:2px; width:520px; font-family:'Noto Serif SC','Songti SC',serif; font-size:34px; font-weight:700; color:#E8E3DA; letter-spacing:4px; line-height:1.5; }
+
+  .meta { position:absolute; bottom:64px; left:2px; width:520px; font-size:24px; font-weight:400; color:#9A948A; letter-spacing:2px; }
+  .en { position:absolute; bottom:100px; left:2px; width:520px; font-size:18px; font-weight:500; color:#6E6860; letter-spacing:6px; }
+</style>
+</head>
+<body>
+  <div class="bg"><img src="{{SUBJECT_IMAGE}}" alt="人物"></div>
+  <div class="col">
+    <div class="kicker">{{EVENT}}</div>
+    <div class="title">{{TITLE}}</div>
+    <div class="role">{{ROLE}}</div>
+    <div class="rule"></div>
+    <div class="line">{{NAME}}</div>
+    <div class="en">HOST / MASTER OF CEREMONY</div>
+    <div class="meta">{{META}}</div>
+  </div>
+</body>
+</html>
