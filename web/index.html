@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>海报工坊 · 一键生成高级感人物海报</title>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><rect width='40' height='40' rx='9' fill='%23c9a961'/><text x='20' y='27' font-size='18' font-weight='bold' text-anchor='middle' fill='%23141414'>HP</text></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark">HP</div>
+    <div class="brand-text">
+      <h1>海报工坊</h1>
+      <span>POSTER STUDIO · 上传照片，填字即出高级感海报</span>
+    </div>
+  </div>
+  <div class="topbar-right">
+    <span class="badge">100% 本地处理 · 照片不上传</span>
+  </div>
+</header>
+
+<main class="workspace">
+  <!-- 左侧控制面板 -->
+  <aside class="panel">
+    <div class="panel-scroll">
+
+      <!-- 步骤1 照片 -->
+      <section class="step">
+        <div class="step-head"><span class="step-num">1</span><h2>上传照片</h2></div>
+        <div class="dropzone" id="dropzone">
+          <input type="file" id="fileInput" accept="image/*" hidden>
+          <div class="dz-icon">＋</div>
+          <div class="dz-title">点击或拖入照片</div>
+          <div class="dz-sub">支持 JPG / PNG / WEBP，人物在画面一侧效果最佳</div>
+        </div>
+        <div class="photo-tools" id="photoTools" hidden>
+          <div class="thumb" id="thumb"></div>
+          <div class="tool-fields">
+            <label>人物位置
+              <input type="range" id="posX" min="0" max="100" value="50">
+            </label>
+            <label>画面缩放
+              <input type="range" id="zoom" min="100" max="200" value="100">
+            </label>
+            <button class="btn-mini" id="removePhoto">移除照片</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 步骤2 版式 -->
+      <section class="step">
+        <div class="step-head"><span class="step-num">2</span><h2>选择版式</h2></div>
+        <div class="layout-grid" id="layoutGrid"></div>
+      </section>
+
+      <!-- 步骤3 配色 -->
+      <section class="step">
+        <div class="step-head"><span class="step-num">3</span><h2>选择配色</h2></div>
+        <div class="palette-grid" id="paletteGrid"></div>
+      </section>
+
+      <!-- 步骤4 文字 -->
+      <section class="step">
+        <div class="step-head"><span class="step-num">4</span><h2>填写文字</h2></div>
+        <div class="preset-row" id="presetRow"></div>
+        <div class="form-grid">
+          <label class="field"><span>姓名 / 主标题 <em>大字</em></span>
+            <input type="text" id="f_name" value="彩龙" maxlength="12" placeholder="你的名字"></label>
+          <label class="field"><span>职业 / 身份</span>
+            <input type="text" id="f_role" value="婚礼主持 · 商业主持" maxlength="30" placeholder="如：摄影师 / 设计师"></label>
+          <label class="field"><span>金句 / Slogan</span>
+            <input type="text" id="f_slogan" value="台上一句，台下十年" maxlength="30" placeholder="一句话介绍自己"></label>
+          <label class="field"><span>顶部标签</span>
+            <input type="text" id="f_kicker" value="ISSUE 01 — 2026" maxlength="30" placeholder="如：品牌发布 / 年度人物"></label>
+          <label class="field"><span>底部信息</span>
+            <input type="text" id="f_meta" value="省级媒体主持人 · 1000+ 场" maxlength="40" placeholder="资历 / 联系方式"></label>
+          <label class="field"><span>底纹大字 <em>英文/拼音</em></span>
+            <input type="text" id="f_giant" value="CAILONG" maxlength="18" placeholder="压在背景的大字"></label>
+          <label class="field field-full"><span>英文小段落 <em>可选</em></span>
+            <textarea id="f_para" rows="2" maxlength="120" placeholder="一句英文简介，留空则不显示">A master of ceremony known for a calm presence and a voice that carries.</textarea></label>
+        </div>
+      </section>
+
+    </div>
+    <div class="panel-actions">
+      <button class="btn-primary" id="downloadBtn">下载高清海报 PNG</button>
+      <button class="btn-ghost" id="resetBtn">重置</button>
+    </div>
+  </aside>
+
+  <!-- 右侧预览 -->
+  <section class="preview-wrap">
+    <div class="preview-head">
+      <div class="preview-title">实时预览 <span id="sizeLabel">1080 × 720</span></div>
+      <div class="preview-hint">填字即改 · 所见即所得</div>
+    </div>
+    <div class="canvas-stage">
+      <canvas id="posterCanvas" width="1080" height="720"></canvas>
+    </div>
+    <div class="preview-foot">
+      <span id="statusText">未上传照片时显示纯色底，可直接填字预览</span>
+    </div>
+  </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
