@@ -85,6 +85,18 @@ body{
 .layout-name{font-size:11px; font-weight:600}
 .layout-desc{font-size:10px; color:var(--sub); margin-top:2px}
 
+/* 画布尺寸 */
+.size-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:9px}
+.size-card{
+  border:1px solid var(--line); border-radius:9px; padding:9px 10px; cursor:pointer;
+  transition:.2s; background:var(--card); display:flex; align-items:center; justify-content:space-between;
+}
+.size-card:hover{border-color:#5a5f6b}
+.size-card.active{border-color:var(--accent); background:#241f14}
+.size-name{font-size:11px; font-weight:600}
+.size-desc{font-size:10px; color:var(--sub)}
+.size-card.active .size-name,.size-card.active .size-desc{color:var(--accent2)}
+
 /* 配色 */
 .palette-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:9px}
 .pal-card{
@@ -119,6 +131,19 @@ body{
 }
 .field input:focus,.field textarea:focus{border-color:var(--accent); background:#121419}
 .field input::placeholder,.field textarea::placeholder{color:#555a66}
+
+/* 落款 */
+.sign-row{display:flex; align-items:center; gap:9px; margin-top:13px}
+.sign-toggle{display:flex; align-items:center; gap:5px; white-space:nowrap; font-size:11px; color:var(--sub); cursor:pointer}
+.sign-toggle input{accent-color:var(--accent); width:14px; height:14px; cursor:pointer}
+.sign-row input[type=text]{
+  flex:1; min-width:0; background:#0f1116; border:1px solid var(--line); border-radius:8px;
+  color:var(--txt); font-size:12px; padding:8px 10px; font-family:inherit; outline:none; transition:.2s;
+}
+.sign-row input[type=text]:focus{border-color:var(--accent)}
+.sign-row input[type=text]:disabled{opacity:.45}
+.li-frame{position:absolute; left:7px; top:7px; right:7px; bottom:7px; border:1.5px solid #5a5f6b; border-radius:2px}
+.layout-card.active .li-frame{border-color:var(--accent)}
 
 /* 底部按钮 */
 .panel-actions{

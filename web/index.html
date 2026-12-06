@@ -6,6 +6,9 @@
 <title>海报工坊 · 一键生成高级感人物海报</title>
 <script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><rect width='40' height='40' rx='9' fill='%23c9a961'/><text x='20' y='27' font-size='18' font-weight='bold' text-anchor='middle' fill='%23141414'>HP</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Sans+SC:wght@300;400;900&family=Noto+Serif+SC:wght@400;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -56,15 +59,21 @@
         <div class="layout-grid" id="layoutGrid"></div>
       </section>
 
-      <!-- 步骤3 配色 -->
+      <!-- 步骤3 画布尺寸 -->
       <section class="step">
-        <div class="step-head"><span class="step-num">3</span><h2>选择配色</h2></div>
+        <div class="step-head"><span class="step-num">3</span><h2>画布尺寸</h2></div>
+        <div class="size-grid" id="sizeGrid"></div>
+      </section>
+
+      <!-- 步骤4 配色 -->
+      <section class="step">
+        <div class="step-head"><span class="step-num">4</span><h2>选择配色</h2></div>
         <div class="palette-grid" id="paletteGrid"></div>
       </section>
 
-      <!-- 步骤4 文字 -->
+      <!-- 步骤5 文字 -->
       <section class="step">
-        <div class="step-head"><span class="step-num">4</span><h2>填写文字</h2></div>
+        <div class="step-head"><span class="step-num">5</span><h2>填写文字</h2></div>
         <div class="preset-row" id="presetRow"></div>
         <div class="form-grid">
           <label class="field"><span>姓名 / 主标题 <em>大字</em></span>
@@ -81,6 +90,10 @@
             <input type="text" id="f_giant" value="CAILONG" maxlength="18" placeholder="压在背景的大字"></label>
           <label class="field field-full"><span>英文小段落 <em>可选</em></span>
             <textarea id="f_para" rows="2" maxlength="120" placeholder="一句英文简介，留空则不显示">A master of ceremony known for a calm presence and a voice that carries.</textarea></label>
+        </div>
+        <div class="sign-row">
+          <label class="sign-toggle"><input type="checkbox" id="signToggle"><span>添加落款水印</span></label>
+          <input type="text" id="f_sign" maxlength="30" placeholder="落款文字，如：摄影 / 张三" disabled>
         </div>
       </section>
 
