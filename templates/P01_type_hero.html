@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@700;900&display=swap');
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { width:1080px; height:1620px; overflow:hidden; background:#2A1F24; font-family:'Noto Sans SC','PingFang SC',sans-serif; position:relative; }
+  .subj { position:absolute; left:475px; top:389px; width:562px; height:940px; }
+  .subj img { width:100%; height:100%; object-fit:cover; object-position:top center; filter:grayscale(12%) contrast(1.05); }
+  .title { position:absolute; left:65px; top:113px; width:950px; font-family:'Noto Serif SC','Songti SC',serif; font-weight:900; font-size:150px; line-height:1.05; color:#F2C14E; letter-spacing:6px; z-index:3; }
+  .name { position:absolute; left:65px; top:640px; width:520px; font-size:56px; font-weight:900; color:#FFFFFF; letter-spacing:4px; z-index:3; }
+  .subtitle { position:absolute; left:65px; top:1150px; width:540px; font-size:40px; font-weight:500; color:#E8D9D9; line-height:1.5; z-index:3; }
+  .meta { position:absolute; left:65px; top:1458px; width:760px; font-size:32px; color:#C7B4B4; z-index:3; }
+  .rule { position:absolute; left:65px; top:762px; width:130px; height:6px; background:#F2C14E; z-index:3; }
+</style>
+</head>
+<body>
+  <div class="subj"><img src="{{SUBJECT_IMAGE}}" alt="人物"></div>
+  <div class="title">{{TITLE}}</div>
+  <div class="rule"></div>
+  <div class="name">{{NAME}}</div>
+  <div class="subtitle">{{ROLE}}</div>
+  <div class="meta">{{EVENT}}　{{META}}</div>
+</body>
+</html>

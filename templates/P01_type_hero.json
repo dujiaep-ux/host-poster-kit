@@ -1,0 +1,15 @@
+{
+  "id": "P01_type_hero",
+  "name": "大字压图型",
+  "canvas": { "width": 1080, "height": 1620 },
+  "layout": {
+    "title": { "x": 0.06, "y": 0.07, "w": 0.88, "h": 0.16, "role": "display", "fontRole": "display" },
+    "subject": { "x": 0.44, "y": 0.24, "w": 0.52, "h": 0.58, "role": "subject" },
+    "subtitle": { "x": 0.06, "y": 0.71, "w": 0.50, "h": 0.05, "role": "support", "fontRole": "support" },
+    "meta": { "x": 0.06, "y": 0.90, "w": 0.70, "h": 0.04, "role": "meta", "fontRole": "support" }
+  },
+  "typography": { "display": "Noto Serif SC Black", "support": "Noto Sans SC Regular" },
+  "color": { "dominant": "#2A1F24", "secondary": "#F2C14E", "accent": "#E8D9D9" },
+  "tags": ["closeup", "half", "laugh", "variety", "gala", "energy"],
+  "slots": ["TITLE", "NAME", "ROLE", "EVENT", "META"]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "P06_diagonal_energy",
+  "name": "斜切动感型",
+  "canvas": { "width": 1080, "height": 1620 },
+  "layout": {
+    "diagonal": { "x": -0.10, "y": 0.55, "w": 1.20, "h": 0.25, "role": "decor" },
+    "subject": { "x": 0.52, "y": 0.04, "w": 0.44, "h": 0.82, "role": "subject" },
+    "title": { "x": 0.06, "y": 0.08, "w": 0.46, "h": 0.14, "role": "display", "fontRole": "display" },
+    "subtitle": { "x": 0.06, "y": 0.68, "w": 0.44, "h": 0.04, "role": "support", "fontRole": "support" },
+    "meta": { "x": 0.06, "y": 0.90, "w": 0.50, "h": 0.04, "role": "meta", "fontRole": "support" }
+  },
+  "typography": { "display": "Noto Sans SC Black", "support": "Noto Sans SC Medium" },
+  "color": { "dominant": "#0F1B2A", "secondary": "#1E5AA8", "accent": "#FFFFFF" },
+  "tags": ["full", "open_arms", "laugh", "launch", "variety", "energy", "business"],
+  "slots": ["TITLE", "NAME", "ROLE", "EVENT", "META"]
+}

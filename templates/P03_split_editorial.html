@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap');
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { width:1080px; height:1620px; overflow:hidden; background:#EDE7DD; font-family:'Noto Sans SC','PingFang SC',sans-serif; position:relative; }
+  .block { position:absolute; left:0; top:0; width:432px; height:1620px; background:#8C2F39; }
+  .title { position:absolute; left:43px; top:162px; width:346px; font-size:96px; font-weight:900; color:#FFFFFF; line-height:1.18; letter-spacing:2px; z-index:3; }
+  .subtitle { position:absolute; left:43px; top:713px; width:324px; font-size:38px; font-weight:500; color:#F4E4E4; line-height:1.6; z-index:3; }
+  .subj { position:absolute; left:475px; top:97px; width:562px; height:1328px; }
+  .subj img { width:100%; height:100%; object-fit:cover; object-position:top center; }
+  .meta { position:absolute; left:475px; top:1458px; width:562px; font-size:32px; color:#4A4240; z-index:3; }
+</style>
+</head>
+<body>
+  <div class="block"></div>
+  <div class="title">{{TITLE}}</div>
+  <div class="subtitle">{{ROLE}}</div>
+  <div class="subj"><img src="{{SUBJECT_IMAGE}}" alt="人物"></div>
+  <div class="meta">{{NAME}}　{{EVENT}}　{{META}}</div>
+</body>
+</html>

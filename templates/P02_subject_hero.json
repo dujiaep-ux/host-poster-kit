@@ -1,0 +1,16 @@
+{
+  "id": "P02_subject_hero",
+  "name": "主体英雄型",
+  "canvas": { "width": 1080, "height": 1620 },
+  "layout": {
+    "subject": { "x": 0.52, "y": 0.04, "w": 0.43, "h": 0.76, "role": "subject" },
+    "title": { "x": 0.06, "y": 0.11, "w": 0.42, "h": 0.15, "role": "display", "fontRole": "display" },
+    "subtitle": { "x": 0.06, "y": 0.32, "w": 0.40, "h": 0.10, "role": "support", "fontRole": "support" },
+    "accentbar": { "x": 0.06, "y": 0.47, "w": 0.18, "h": 0.008, "role": "decor" },
+    "meta": { "x": 0.06, "y": 0.88, "w": 0.60, "h": 0.05, "role": "meta", "fontRole": "support" }
+  },
+  "typography": { "display": "Noto Sans SC Bold", "support": "Noto Sans SC Regular" },
+  "color": { "dominant": "#1B1F27", "secondary": "#E8B96A", "accent": "#FFFFFF" },
+  "tags": ["half", "full", "calm", "smile", "gala", "premium", "media"],
+  "slots": ["NAME", "ROLE", "EVENT", "META"]
+}

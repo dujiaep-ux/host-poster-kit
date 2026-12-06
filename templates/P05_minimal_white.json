@@ -1,0 +1,16 @@
+{
+  "id": "P05_minimal_white",
+  "name": "极简留白型",
+  "canvas": { "width": 1080, "height": 1620 },
+  "layout": {
+    "subject": { "x": 0.55, "y": 0.06, "w": 0.38, "h": 0.80, "role": "subject" },
+    "mark": { "x": 0.07, "y": 0.05, "w": 0.40, "h": 0.03, "role": "meta", "fontRole": "support" },
+    "title": { "x": 0.07, "y": 0.42, "w": 0.44, "h": 0.16, "role": "display", "fontRole": "display" },
+    "subtitle": { "x": 0.07, "y": 0.75, "w": 0.42, "h": 0.04, "role": "support", "fontRole": "support" },
+    "meta": { "x": 0.07, "y": 0.91, "w": 0.42, "h": 0.03, "role": "meta", "fontRole": "support" }
+  },
+  "typography": { "display": "Noto Serif SC Bold", "support": "Noto Sans SC Regular" },
+  "color": { "dominant": "#F4F1EA", "secondary": "#23201C", "accent": "#8A8378" },
+  "tags": ["closeup", "half", "calm", "brand", "premium", "minimal"],
+  "slots": ["TITLE", "NAME", "ROLE", "EVENT", "META"]
+}

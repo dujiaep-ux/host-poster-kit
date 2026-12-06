@@ -1,0 +1,16 @@
+{
+  "id": "P04_center_ceremony",
+  "name": "中轴仪式型",
+  "canvas": { "width": 1080, "height": 1620 },
+  "layout": {
+    "subject": { "x": 0.30, "y": 0.05, "w": 0.40, "h": 0.58, "role": "subject" },
+    "title": { "x": 0.05, "y": 0.66, "w": 0.90, "h": 0.10, "role": "display", "fontRole": "display" },
+    "divider": { "x": 0.42, "y": 0.79, "w": 0.16, "h": 0.003, "role": "decor" },
+    "subtitle": { "x": 0.05, "y": 0.82, "w": 0.90, "h": 0.05, "role": "support", "fontRole": "support" },
+    "meta": { "x": 0.05, "y": 0.91, "w": 0.90, "h": 0.04, "role": "meta", "fontRole": "support" }
+  },
+  "typography": { "display": "Noto Serif SC Bold", "support": "Noto Sans SC Regular" },
+  "color": { "dominant": "#12141A", "secondary": "#E8B96A", "accent": "#C9CDD6" },
+  "tags": ["full", "half", "smile", "wedding", "gala", "ceremony", "premium"],
+  "slots": ["NAME", "ROLE", "EVENT", "META"]
+}

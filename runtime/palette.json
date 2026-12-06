@@ -1,0 +1,15 @@
+{
+  "description": "配色 role 词典：每个 role 三个色，dominant/secondary/accent。模板只存 role，不依赖具体色值。",
+  "palettes": {
+    "premium_dark": { "dominant": "#1B1F27", "secondary": "#E8B96A", "accent": "#FFFFFF", "mood": "高端/盛典" },
+    "warm_ceremony": { "dominant": "#12141A", "secondary": "#E8B96A", "accent": "#C9CDD6", "mood": "婚礼/仪式" },
+    "editorial_red": { "dominant": "#EDE7DD", "secondary": "#8C2F39", "accent": "#FFFFFF", "mood": "访谈/知性" },
+    "minimal_paper": { "dominant": "#F4F1EA", "secondary": "#23201C", "accent": "#8A8378", "mood": "品牌/极简" },
+    "tech_blue": { "dominant": "#0F1B2A", "secondary": "#1E5AA8", "accent": "#FFFFFF", "mood": "商业/发布" },
+    "stage_wine": { "dominant": "#2A1F24", "secondary": "#F2C14E", "accent": "#E8D9D9", "mood": "综艺/舞台" }
+  },
+  "fonts": {
+    "free_commercial": ["Noto Sans SC", "Noto Serif SC", "Source Han Sans CN", "站酷系列"],
+    "license": "SIL OFL / 免费商用，具体以各字体授权文件为准"
+  }
+}

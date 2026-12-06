@@ -1,0 +1,63 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "HostPosterTemplate",
+  "description": "主持人海报名模板的抽象骨架：只存归一化布局、字体/配色 role、标签与空位，不存原图",
+  "type": "object",
+  "required": ["id", "name", "canvas", "layout", "typography", "color", "tags", "slots"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^P[0-9]{2}_[a-z_]+$" },
+    "name": { "type": "string", "description": "模板中文名" },
+    "canvas": {
+      "type": "object",
+      "required": ["width", "height"],
+      "properties": {
+        "width": { "type": "integer", "minimum": 720 },
+        "height": { "type": "integer", "minimum": 720 }
+      }
+    },
+    "layout": {
+      "type": "object",
+      "description": "键为元素名；坐标为相对画布的 0-1 归一化值",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["x", "y", "w", "h", "role"],
+        "properties": {
+          "x": { "type": "number", "minimum": 0, "maximum": 1 },
+          "y": { "type": "number", "minimum": 0, "maximum": 1 },
+          "w": { "type": "number", "minimum": 0, "maximum": 1 },
+          "h": { "type": "number", "minimum": 0, "maximum": 1 },
+          "role": { "enum": ["subject", "display", "support", "meta", "decor"] },
+          "fontRole": { "enum": ["display", "support"], "description": "仅文字元素需要" }
+        }
+      }
+    },
+    "typography": {
+      "type": "object",
+      "required": ["display", "support"],
+      "properties": {
+        "display": { "type": "string", "description": "标题字体 role，如 Noto Serif SC Black" },
+        "support": { "type": "string", "description": "信息字体 role，如 Noto Sans SC Regular" }
+      }
+    },
+    "color": {
+      "type": "object",
+      "required": ["dominant", "secondary", "accent"],
+      "description": "6-3-1 配色 role：主色/辅色/强调色",
+      "properties": {
+        "dominant": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "secondary": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "accent": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" }
+      }
+    },
+    "tags": {
+      "type": "array",
+      "description": "适配标签，供匹配层过滤与打分",
+      "items": { "type": "string" }
+    },
+    "slots": {
+      "type": "array",
+      "description": "可填空位名称，对应 HTML 里的 {{SLOT}} 占位符",
+      "items": { "type": "string" }
+    }
+  }
+}

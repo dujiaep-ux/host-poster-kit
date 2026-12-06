@@ -1,0 +1,16 @@
+{
+  "id": "P03_split_editorial",
+  "name": "分栏编辑型",
+  "canvas": { "width": 1080, "height": 1620 },
+  "layout": {
+    "colorblock": { "x": 0, "y": 0, "w": 0.40, "h": 1.0, "role": "decor" },
+    "title": { "x": 0.04, "y": 0.10, "w": 0.32, "h": 0.20, "role": "display", "fontRole": "display" },
+    "subject": { "x": 0.44, "y": 0.06, "w": 0.52, "h": 0.82, "role": "subject" },
+    "subtitle": { "x": 0.04, "y": 0.44, "w": 0.30, "h": 0.08, "role": "support", "fontRole": "support" },
+    "meta": { "x": 0.44, "y": 0.90, "w": 0.52, "h": 0.04, "role": "meta", "fontRole": "support" }
+  },
+  "typography": { "display": "Noto Sans SC Bold", "support": "Noto Sans SC Regular" },
+  "color": { "dominant": "#EDE7DD", "secondary": "#8C2F39", "accent": "#FFFFFF" },
+  "tags": ["half", "focused", "calm", "interview", "editorial", "media"],
+  "slots": ["TITLE", "NAME", "ROLE", "EVENT", "META"]
+}

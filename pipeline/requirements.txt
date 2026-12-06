@@ -1,0 +1,5 @@
+playwright>=1.40.0
+Pillow>=10.0.0
+# 可选：自动识别需要 MediaPipe 与 opencv
+# mediapipe>=0.10.14
+# opencv-python>=4.9.0
