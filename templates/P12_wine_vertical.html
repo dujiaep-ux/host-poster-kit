@@ -1,0 +1,30 @@
+<!DOCTYPE html><html><head><meta charset="UTF-8">
+<meta name="canvas" content="1080x720">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;700&family=Noto+Serif+SC:wght@400;700;900&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:720px;overflow:hidden;position:relative;background:#140B0D;font-family:'Noto Sans SC',sans-serif}
+.bg{position:absolute;inset:0}.bg img{width:100%;height:100%;object-fit:cover;object-position:center}
+.tint{position:absolute;inset:0;background:linear-gradient(90deg,rgba(28,13,16,.94) 0%,rgba(28,13,16,.80) 40%,rgba(28,13,16,.10) 100%);z-index:1}
+.vline{position:absolute;left:96px;top:112px;width:1px;height:452px;background:linear-gradient(rgba(216,155,123,.85),rgba(216,155,123,.05));z-index:2}
+.vtitle{position:absolute;left:128px;top:104px;writing-mode:vertical-rl;font-family:'Noto Serif SC',serif;font-weight:900;font-size:180px;letter-spacing:12px;line-height:1;color:#F7EFE9;z-index:3;text-shadow:0 4px 30px rgba(0,0,0,.45)}
+.ven{position:absolute;left:82px;top:120px;writing-mode:vertical-rl;font-size:16px;font-weight:300;color:#D89B7B;letter-spacing:10px;z-index:3}
+.seal{position:absolute;left:352px;top:120px;width:62px;height:62px;border:2px solid #D89B7B;border-radius:6px;transform:rotate(-6deg);z-index:3;display:flex;align-items:center;justify-content:center}
+.seal b{font-family:'Noto Serif SC',serif;font-weight:900;font-size:34px;color:#D89B7B}
+.kicker{position:absolute;left:440px;top:120px;font-size:17px;font-weight:300;color:#D89B7B;letter-spacing:9px;z-index:3}
+.role{position:absolute;left:440px;top:210px;font-size:23px;font-weight:300;color:#D8C6BB;letter-spacing:6px;z-index:3}
+.rule{position:absolute;left:442px;top:266px;width:84px;height:2px;background:#D89B7B;z-index:3}
+.slogan{position:absolute;left:440px;top:300px;font-family:'Noto Serif SC',serif;font-weight:700;font-size:33px;color:#E8B08C;letter-spacing:3px;line-height:1.7;z-index:3}
+.meta{position:absolute;left:442px;bottom:64px;font-size:17px;font-weight:300;color:#9A8378;letter-spacing:4px;z-index:3}
+.num{position:absolute;right:56px;top:52px;font-size:14px;font-weight:300;color:#9A8378;letter-spacing:5px;z-index:3}
+</style></head><body>
+<div class="bg"><img src="{{SUBJECT_IMAGE}}"></div><div class="tint"></div>
+<div class="vline"></div><div class="ven">MASTER OF CEREMONY</div>
+<div class="vtitle">{{TITLE}}</div>
+<div class="seal"><b>彩</b></div>
+<div class="kicker">省级媒体主持人　/　HOST</div>
+<div class="role">{{ROLE}}</div><div class="rule"></div>
+<div class="slogan">{{NAME}}</div>
+<div class="meta">10 年经验　·　1000+ 场主持</div>
+<div class="num">NO. 001 / 2026</div>
+</body></html>

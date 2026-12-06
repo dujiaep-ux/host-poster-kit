@@ -1,0 +1,32 @@
+<!DOCTYPE html><html><head><meta charset="UTF-8">
+<meta name="canvas" content="1080x720">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;700&family=Noto+Serif+SC:wght@400;700;900&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:720px;overflow:hidden;position:relative;background:#140B0D;font-family:'Noto Sans SC',sans-serif}
+.bg{position:absolute;inset:0}.bg img{width:100%;height:100%;object-fit:cover;object-position:center}
+.tint{position:absolute;inset:0;background:linear-gradient(90deg,rgba(28,13,16,.94) 0%,rgba(28,13,16,.78) 42%,rgba(28,13,16,.10) 100%);z-index:1}
+.giant{position:absolute;left:-470px;top:158px;font-family:'Noto Serif SC',serif;font-weight:900;font-size:210px;letter-spacing:-14px;color:rgba(216,155,123,.15);white-space:nowrap;z-index:2}
+.kicker{position:absolute;left:70px;top:52px;font-size:16px;font-weight:300;color:#D89B7B;letter-spacing:11px;z-index:3}
+.topright{position:absolute;right:60px;top:54px;font-size:14px;font-weight:300;color:#9A8378;letter-spacing:6px;z-index:3}
+.name{position:absolute;left:74px;top:146px;font-family:'Noto Serif SC',serif;font-weight:900;font-size:126px;letter-spacing:-6px;color:#F7EFE9;z-index:3}
+.role{position:absolute;left:76px;top:296px;font-size:24px;font-weight:300;color:#D8C6BB;letter-spacing:6px;z-index:3}
+.rule{position:absolute;left:76px;top:354px;width:92px;height:2px;background:#D89B7B;z-index:3}
+.eng{position:absolute;left:76px;top:378px;font-size:15px;font-weight:300;color:#9A8378;letter-spacing:9px;z-index:3}
+.slogan{position:absolute;left:74px;top:432px;font-family:'Noto Serif SC',serif;font-weight:700;font-size:38px;color:#E8B08C;letter-spacing:3px;z-index:3}
+.grid{position:absolute;left:76px;bottom:46px;display:flex;gap:46px;z-index:3}
+.col b{display:block;font-size:13px;font-weight:300;color:#9A8378;letter-spacing:4px;margin-bottom:8px}
+.col span{font-size:17px;font-weight:300;color:#D8C6BB;letter-spacing:2px}
+</style></head><body>
+<div class="bg"><img src="{{SUBJECT_IMAGE}}"></div><div class="tint"></div>
+<div class="giant">CAILONG</div>
+<div class="kicker">ISSUE 01　—　2026</div><div class="topright">PROFILE / HOST</div>
+<div class="name">{{TITLE}}</div><div class="role">{{ROLE}}</div>
+<div class="rule"></div><div class="eng">MASTER OF CEREMONY</div>
+<div class="slogan">{{NAME}}</div>
+<div class="grid">
+<div class="col"><b>身份 / IDENTITY</b><span>省级媒体主持人</span></div>
+<div class="col"><b>资历 / EXPERIENCE</b><span>10 年 · 1000+ 场</span></div>
+<div class="col"><b>联系 / CONTACT</b><span>FOR BOOKING</span></div>
+</div>
+</body></html>
