@@ -1,0 +1,24 @@
+<!DOCTYPE html><html><head><meta charset="UTF-8">
+<meta name="canvas" content="1080x720">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;700&family=Noto+Serif+SC:wght@400;700;900&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:720px;overflow:hidden;position:relative;background:__BG__;font-family:'Noto Sans SC',sans-serif}
+.bg{position:absolute;inset:0}.bg img{width:100%;height:100%;object-fit:cover;object-position:center}
+.tint{position:absolute;inset:0;background:__TINT__;z-index:1}
+.giant{position:absolute;left:-300px;top:206px;font-family:'Noto Serif SC',serif;font-weight:900;font-size:224px;letter-spacing:-14px;color:__GIANT__;white-space:nowrap;z-index:2}
+.kicker{position:absolute;left:70px;top:58px;font-size:18px;font-weight:300;color:__ACCENT__;letter-spacing:10px;z-index:3}
+.name{position:absolute;left:74px;top:250px;font-family:'Noto Serif SC',serif;font-weight:900;font-size:108px;letter-spacing:-4px;color:__WHITE__;z-index:3;text-shadow:0 2px 24px rgba(0,0,0,.6)}
+.role{position:absolute;left:76px;top:390px;font-size:25px;font-weight:300;color:__GRAY1__;letter-spacing:6px;z-index:3}
+.rule{position:absolute;left:76px;top:450px;width:88px;height:2px;background:__ACCENT__;z-index:3}
+.slogan{position:absolute;left:76px;top:480px;font-family:'Noto Serif SC',serif;font-size:31px;font-weight:400;color:__WHITE__;letter-spacing:4px;z-index:3}
+.meta{position:absolute;left:76px;bottom:52px;font-size:18px;font-weight:300;color:__GRAY2__;letter-spacing:4px;z-index:3}
+.para{position:absolute;right:52px;bottom:48px;width:300px;font-family:'Noto Serif SC',serif;font-size:14px;font-weight:400;line-height:1.75;color:__GRAY3__;letter-spacing:0;text-align:left;z-index:3}
+</style></head><body>
+<div class="bg"><img src="{{SUBJECT_IMAGE}}"></div><div class="tint"></div>
+<div class="giant">CAILONG</div><div class="kicker">ISSUE 01　—　2026</div>
+<div class="name">{{TITLE}}</div><div class="role">{{ROLE}}</div>
+<div class="rule"></div><div class="slogan">{{NAME}}</div>
+<div class="meta">{{META}}</div>
+<div class="para">A master of ceremony known for a calm presence and a voice that carries. Every moment on stage, delivered with intention.</div>
+</body></html>
