@@ -6,7 +6,19 @@
     "editorial_red": { "dominant": "#EDE7DD", "secondary": "#8C2F39", "accent": "#FFFFFF", "mood": "访谈/知性" },
     "minimal_paper": { "dominant": "#F4F1EA", "secondary": "#23201C", "accent": "#8A8378", "mood": "品牌/极简" },
     "tech_blue": { "dominant": "#0F1B2A", "secondary": "#1E5AA8", "accent": "#FFFFFF", "mood": "商业/发布" },
-    "stage_wine": { "dominant": "#2A1F24", "secondary": "#F2C14E", "accent": "#E8D9D9", "mood": "综艺/舞台" }
+    "stage_wine": { "dominant": "#2A1F24", "secondary": "#F2C14E", "accent": "#E8D9D9", "mood": "综艺/舞台" },
+    "cool_cyan": {
+      "bg": "#070C14", "tint": "linear-gradient(90deg, rgba(8,16,28,.90) 0%, rgba(8,16,28,.72) 48%, rgba(8,16,28,.18) 100%)",
+      "stroke": "rgba(127,179,213,.22)", "accent": "#7FB3D5", "white": "#EEF4F8",
+      "gray1": "#B4C8D8", "hand": "#A8D4E8", "gray2": "#7E93A3", "gray3": "#4E6270",
+      "mood": "冷萃科技蓝 / 商业发布·科技博主", "verified": "P10 粗黑手写版"
+    },
+    "warm_terracotta": {
+      "bg": "#140B0D", "tint": "linear-gradient(90deg, rgba(26,12,15,.90) 0%, rgba(26,12,15,.72) 48%, rgba(26,12,15,.18) 100%)",
+      "stroke": "rgba(216,155,123,.22)", "accent": "#D89B7B", "white": "#F7EFE9",
+      "gray1": "#D8C6BB", "hand": "#E8B08C", "gray2": "#9A8378", "gray3": "#6B544A",
+      "mood": "醇厚酒红暖 / 婚礼高端", "verified": "P10 粗黑手写版"
+    }
   },
   "fonts": {
     "free_commercial": ["Noto Sans SC", "Noto Serif SC", "Source Han Sans CN", "站酷系列"],
