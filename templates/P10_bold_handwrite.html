@@ -1,0 +1,22 @@
+<!DOCTYPE html><html><head><meta charset="UTF-8">
+<meta name="canvas" content="1080x720">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Sans+SC:wght@200;300;400;700;900&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:720px;overflow:hidden;background:#000;position:relative;font-family:'Noto Sans SC',sans-serif}
+.bg{position:absolute;inset:0}.bg img{width:100%;height:100%;object-fit:cover;object-position:center}
+.outline{position:absolute;left:-120px;top:170px;font-weight:900;font-size:180px;letter-spacing:-6px;color:transparent;-webkit-text-stroke:1.5px rgba(201,169,97,.20);white-space:nowrap;z-index:2}
+.kicker{position:absolute;left:66px;top:52px;font-size:17px;font-weight:300;color:#C9A961;letter-spacing:9px;z-index:3}
+.name{position:absolute;left:62px;top:180px;font-weight:900;font-size:132px;letter-spacing:-7px;color:#F6F3ED;z-index:3;text-shadow:0 4px 40px rgba(0,0,0,.7)}
+.role{position:absolute;left:66px;top:338px;font-size:24px;font-weight:300;color:#CFC9BF;letter-spacing:5px;z-index:3}
+.hand{position:absolute;left:70px;top:406px;font-family:'Ma Shan Zheng',cursive;font-size:54px;color:#E8C87A;letter-spacing:2px;z-index:3;transform:rotate(-3deg)}
+.rule{position:absolute;left:66px;top:492px;width:96px;height:2px;background:#C9A961;z-index:3}
+.meta{position:absolute;left:66px;bottom:52px;font-size:18px;font-weight:300;color:#9A948A;letter-spacing:4px;z-index:3}
+.num{position:absolute;right:56px;top:52px;font-size:15px;font-weight:300;color:#8A8378;letter-spacing:5px;z-index:3}
+.vlabel{position:absolute;right:44px;bottom:56px;writing-mode:vertical-rl;font-size:14px;font-weight:300;color:#6E6860;letter-spacing:7px;z-index:3}
+</style></head><body>
+<div class="bg"><img src="{{SUBJECT_IMAGE}}"></div><div class="outline">CAILONG</div>
+<div class="kicker">{{EVENT}}　/　HOST</div><div class="num">NO. 001 / 2026</div>
+<div class="name">{{TITLE}}</div><div class="role">{{ROLE}}</div><div class="hand">{{NAME}}</div>
+<div class="rule"></div><div class="meta">{{META}}</div><div class="vlabel">MASTER OF CEREMONY</div>
+</body></html>
