@@ -1,0 +1,15 @@
+{
+  "id": "P15_kinfolk_spread",
+  "name": "Kinfolk 留白跨页型",
+  "canvas": "1080x720",
+  "layout": {
+    "subject":  { "x": 0.56, "y": 0.067, "w": 0.40, "h": 0.866 },
+    "title":    { "x": 0.07, "y": 0.34,  "w": 0.44, "h": 0.14, "role": "display" },
+    "subtitle": { "x": 0.07, "y": 0.55,  "w": 0.44, "h": 0.06, "role": "support" },
+    "meta":     { "x": 0.07, "y": 0.88,  "w": 0.44, "h": 0.04, "role": "support" }
+  },
+  "typography": { "display": "Noto Serif SC Heavy", "support": "Noto Sans SC Light" },
+  "color": { "dominant": "#F4F1EA", "secondary": "#9A7B4F", "accent": "#1F1D1A" },
+  "tags": ["closeup", "half", "calm", "focused", "smile", "interview", "brand"],
+  "slots": ["NAME", "ROLE", "TITLE", "EVENT", "META"]
+}

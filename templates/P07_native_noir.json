@@ -1,0 +1,58 @@
+{
+  "id": "P07_native_noir",
+  "name": "原生黑底极简型",
+  "canvas": "1080x720",
+  "layout": {
+    "subject": {
+      "x": 0.45,
+      "y": 0.0,
+      "w": 0.55,
+      "h": 1.0
+    },
+    "title": {
+      "x": 0.07,
+      "y": 0.34,
+      "w": 0.45,
+      "h": 0.16,
+      "role": "display"
+    },
+    "subtitle": {
+      "x": 0.07,
+      "y": 0.54,
+      "w": 0.42,
+      "h": 0.06,
+      "role": "support"
+    },
+    "meta": {
+      "x": 0.07,
+      "y": 0.9,
+      "w": 0.55,
+      "h": 0.05,
+      "role": "support"
+    }
+  },
+  "typography": {
+    "display": "Noto Serif SC Heavy",
+    "support": "Noto Sans SC Light"
+  },
+  "color": {
+    "dominant": "#0A0A0C",
+    "secondary": "#C9A961",
+    "accent": "#F6F3ED"
+  },
+  "tags": [
+    "half",
+    "closeup",
+    "calm",
+    "focused",
+    "brand",
+    "gala"
+  ],
+  "slots": [
+    "NAME",
+    "ROLE",
+    "TITLE",
+    "EVENT",
+    "META"
+  ]
+}

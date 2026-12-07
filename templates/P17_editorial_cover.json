@@ -1,0 +1,15 @@
+{
+  "id": "P17_editorial_cover",
+  "name": "极简大刊封面型",
+  "canvas": "1080x1440",
+  "layout": {
+    "subject":  { "x": 0.0,   "y": 0.0,  "w": 1.0,  "h": 1.0 },
+    "title":    { "x": 0.56,  "y": 0.84, "w": 0.37, "h": 0.05, "role": "display" },
+    "subtitle": { "x": 0.067, "y": 0.89, "w": 0.45, "h": 0.04, "role": "support" },
+    "meta":     { "x": 0.56,  "y": 0.91, "w": 0.37, "h": 0.03, "role": "support" }
+  },
+  "typography": { "display": "Noto Serif SC Heavy", "support": "Noto Sans SC Light" },
+  "color": { "dominant": "#0B0C0E", "secondary": "#C9A961", "accent": "#F6F3ED" },
+  "tags": ["closeup", "half", "full", "calm", "smile", "focused", "gala", "brand", "launch"],
+  "slots": ["NAME", "ROLE", "TITLE", "EVENT", "META"]
+}

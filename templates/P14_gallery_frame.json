@@ -1,0 +1,15 @@
+{
+  "id": "P14_gallery_frame",
+  "name": "美术馆留白画框型",
+  "canvas": "1080x1440",
+  "layout": {
+    "subject":  { "x": 0.104, "y": 0.111, "w": 0.792, "h": 0.597 },
+    "title":    { "x": 0.54,  "y": 0.78,  "w": 0.35,  "h": 0.05, "role": "display" },
+    "subtitle": { "x": 0.104, "y": 0.85,  "w": 0.44,  "h": 0.04, "role": "support" },
+    "meta":     { "x": 0.54,  "y": 0.89,  "w": 0.35,  "h": 0.03, "role": "support" }
+  },
+  "typography": { "display": "Noto Serif SC Heavy", "support": "Noto Sans SC Light" },
+  "color": { "dominant": "#F5F2EB", "secondary": "#9A7B4F", "accent": "#1E1C1A" },
+  "tags": ["closeup", "half", "full", "calm", "smile", "focused", "brand", "interview", "wedding"],
+  "slots": ["NAME", "ROLE", "TITLE", "EVENT", "META"]
+}

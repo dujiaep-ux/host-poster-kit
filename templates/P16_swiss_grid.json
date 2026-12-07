@@ -1,0 +1,15 @@
+{
+  "id": "P16_swiss_grid",
+  "name": "瑞士网格展陈型",
+  "canvas": "1080x1440",
+  "layout": {
+    "subject":  { "x": 0.37,  "y": 0.22, "w": 0.56, "h": 0.65 },
+    "title":    { "x": 0.067, "y": 0.08, "w": 0.55, "h": 0.10, "role": "display" },
+    "subtitle": { "x": 0.067, "y": 0.24, "w": 0.26, "h": 0.18, "role": "support" },
+    "meta":     { "x": 0.067, "y": 0.92, "w": 0.86, "h": 0.04, "role": "support" }
+  },
+  "typography": { "display": "Noto Serif SC Heavy", "support": "Noto Sans SC Light" },
+  "color": { "dominant": "#101114", "secondary": "#C9A961", "accent": "#F2EFEA" },
+  "tags": ["half", "full", "calm", "focused", "gala", "launch", "brand"],
+  "slots": ["NAME", "ROLE", "TITLE", "EVENT", "META"]
+}

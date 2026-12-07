@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="canvas" content="1080x1440">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500&family=Noto+Serif+SC:wght@400;700;900&display=swap');
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    width:1080px; height:1440px; overflow:hidden; position:relative;
+    background:#F5F2EB; color:#1E1C1A;
+    font-family:'Noto Sans SC','PingFang SC',sans-serif;
+  }
+  .topbar {
+    position:absolute; top:68px; left:112px; right:112px;
+    display:flex; justify-content:space-between; align-items:center;
+    font-size:16px; font-weight:300; letter-spacing:6px; color:#8A8276;
+    text-transform:uppercase;
+  }
+  .hairline-top {
+    position:absolute; top:112px; left:112px; right:112px; height:1px; background:#DDD6C9;
+  }
+  .frame {
+    position:absolute; top:160px; left:112px; right:112px; height:860px;
+    background:#EAE4D8; overflow:hidden;
+    box-shadow:0 24px 60px rgba(30,28,26,0.08);
+  }
+  .frame img {
+    width:100%; height:100%; object-fit:cover; object-position:center 20%;
+  }
+  .footer {
+    position:absolute; bottom:74px; left:112px; right:112px;
+    display:flex; justify-content:space-between; align-items:flex-end;
+    padding-top:34px; border-top:1px solid #DDD6C9;
+  }
+  .left-col .name {
+    font-family:'Noto Serif SC','Songti SC',serif;
+    font-size:74px; font-weight:900; letter-spacing:-2px; line-height:1.05; color:#1E1C1A;
+  }
+  .left-col .role {
+    margin-top:16px; font-size:22px; font-weight:300; letter-spacing:5px; color:#6D665C;
+  }
+  .right-col {
+    text-align:right; max-width:380px;
+  }
+  .right-col .title {
+    font-family:'Noto Serif SC','Songti SC',serif;
+    font-size:26px; font-weight:400; letter-spacing:3px; color:#1E1C1A;
+  }
+  .right-col .accent-rule {
+    width:48px; height:1.5px; background:#9A7B4F; margin:16px 0 16px auto;
+  }
+  .right-col .meta {
+    font-size:16px; font-weight:300; letter-spacing:3px; color:#8A8276;
+  }
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <span>{{EVENT}}</span>
+    <span>ARCHIVE NO. 01 / 2026</span>
+  </div>
+  <div class="hairline-top"></div>
+  <div class="frame"><img src="{{SUBJECT_IMAGE}}" alt="人物肖像"></div>
+  <div class="footer">
+    <div class="left-col">
+      <div class="name">{{NAME}}</div>
+      <div class="role">{{ROLE}}</div>
+    </div>
+    <div class="right-col">
+      <div class="title">{{TITLE}}</div>
+      <div class="accent-rule"></div>
+      <div class="meta">{{META}}</div>
+    </div>
+  </div>
+</body>
+</html>

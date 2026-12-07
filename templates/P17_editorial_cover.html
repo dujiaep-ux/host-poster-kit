@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="canvas" content="1080x1440">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400&family=Noto+Serif+SC:wght@400;700;900&display=swap');
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    width:1080px; height:1440px; overflow:hidden; position:relative;
+    background:#0B0C0E; color:#F6F3ED;
+    font-family:'Noto Sans SC','PingFang SC',sans-serif;
+  }
+  .bg { position:absolute; inset:0; }
+  .bg img { width:100%; height:100%; object-fit:cover; object-position:center 22%; }
+  .scrim-top {
+    position:absolute; top:0; left:0; right:0; height:320px;
+    background:linear-gradient(180deg, rgba(10,10,12,0.72) 0%, rgba(10,10,12,0) 100%);
+  }
+  .scrim-bot {
+    position:absolute; bottom:0; left:0; right:0; height:480px;
+    background:linear-gradient(0deg, rgba(10,10,12,0.88) 0%, rgba(10,10,12,0.35) 55%, rgba(10,10,12,0) 100%);
+  }
+  .masthead {
+    position:absolute; top:56px; left:72px; right:72px; z-index:3;
+    display:flex; justify-content:space-between; align-items:center;
+    font-size:17px; font-weight:300; letter-spacing:9px; color:#C9A961;
+    border-bottom:1px solid rgba(246,243,237,0.22); padding-bottom:20px;
+    text-transform:uppercase;
+  }
+  .bottom {
+    position:absolute; bottom:68px; left:72px; right:72px; z-index:3;
+    display:flex; justify-content:space-between; align-items:flex-end;
+  }
+  .b-left .name {
+    font-family:'Noto Serif SC','Songti SC',serif;
+    font-size:112px; font-weight:900; letter-spacing:-4px; line-height:1.0;
+    text-shadow:0 6px 32px rgba(0,0,0,0.45);
+  }
+  .b-left .role {
+    margin-top:18px; font-size:22px; font-weight:300; letter-spacing:6px; color:#DDD6CA;
+  }
+  .b-right {
+    text-align:right; max-width:380px;
+  }
+  .b-right .rule {
+    width:52px; height:1.5px; background:#C9A961; margin:0 0 18px auto;
+  }
+  .b-right .slogan {
+    font-family:'Noto Serif SC','Songti SC',serif;
+    font-size:28px; font-weight:400; letter-spacing:3px; color:#F6F3ED;
+  }
+  .b-right .meta {
+    margin-top:14px; font-size:16px; font-weight:300; letter-spacing:4px; color:#A8A196;
+  }
+</style>
+</head>
+<body>
+  <div class="bg"><img src="{{SUBJECT_IMAGE}}" alt="人物封面"></div>
+  <div class="scrim-top"></div>
+  <div class="scrim-bot"></div>
+  <div class="masthead">
+    <span>{{EVENT}}</span>
+    <span>ISSUE 01 — 2026</span>
+  </div>
+  <div class="bottom">
+    <div class="b-left">
+      <div class="name">{{NAME}}</div>
+      <div class="role">{{ROLE}}</div>
+    </div>
+    <div class="b-right">
+      <div class="rule"></div>
+      <div class="slogan">{{TITLE}}</div>
+      <div class="meta">{{META}}</div>
+    </div>
+  </div>
+</body>
+</html>

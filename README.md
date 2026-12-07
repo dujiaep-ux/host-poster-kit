@@ -1,107 +1,101 @@
 # host-poster-kit
 
-主持人海报版式库 —— 可填空模板 + 照片特征匹配 + 文字自动填充。
+高级简约人物海报版式库 & Agent 技能库 —— **杂志级留白骨架 + 照片特征匹配 + 纯前端 Web 海报工坊**。
 
-**核心思路**：不做「AI 从零画海报」（中文字不可控），而是把好设计的版式抽象成可填空骨架，识别你照片的景别/表情/姿态，匹配最合适的 3 套版式，自动填文案出图。
+**核心理念**：不做“AI 从零画海报”（中文字易糊、人脸易变形），而是将 GQ / Esquire / Kinfolk / Monocle 与美术馆展陈的构图、留白与字距法则抽象为可复用骨架，结合照片景别/表情匹配与纯本地 Web 工坊，一键产出高级感人物海报。
 
-> 仓库里只存放**抽象版式骨架**（归一化坐标 + 字体/配色 role + 标签 + 空位），不存放任何海报原图。原图仅用于本地学习，不进公开仓库。
+> **隐私与版权红线**：仓库仅存放**原创抽象版式骨架**、美学规范与渲染引擎，不存放任何外部海报原图或个人隐私照片。
+
+## 核心亮点（v2.0 高级简约留白升级）
+
+- **17 套精标 HTML/JSON 版式模板**（`P01`–`P17`），全部配齐元数据支持自动检索匹配：
+  - 新增 **4 套高定简约留白版式**：`P14 美术馆留白画框型`、`P15 Kinfolk 留白跨页型`、`P16 瑞士网格展陈型`、`P17 极简大刊封面型`
+  - 修复大字压图裁切与占位符渲染问题
+- **纯前端 Web 海报工坊（`web/`）**：
+  - **14 套实时版式**（画框留白版式不对照片叠脏渐变，保留原片通透质感）
+  - **6 套高定配色**：美术馆暖白 / 经典黑金 / 莫兰迪冷灰 / 深焙焦糖黑 / 冷萃科技蓝 / 醇厚酒红暖
+  - **4 种画布尺寸**：经典横版 `1080×720` / 宽屏封面 `1920×1080` / 小红书 `1080×1440` / 朋友圈 `1080×1080`
+  - 支持左右/上下构图微调、画面缩放、自定义落款水印、2x 高清 PNG 导出，100% 本地渲染不上传照片
+- **标准化 Agent 技能库（`SKILL.md`）**：
+  - 内置 `SKILL.md` 与 `runtime/aesthetics_guide.md`，可直接被 WorkBuddy / Antigravity / Claude Code / Cursor 等 Agent 作为设计技能加载。
 
 ## 目录结构
 
 ```
 host-poster-kit/
-├── README.md
-├── templates/
-│   ├── schema.json              # 模板 JSON 字段规范
-│   ├── P01_type_hero.json/.html # 6 个 MVP 模板
-│   └── ...
-├── pipeline/
-│   ├── analyze.py               # 照片 → 标签（MediaPipe，可手动指定）
-│   ├── match.py                 # 标签 → Top3 模板
-│   ├── fill.py                  # 文案填充（LLM 接口 + 手动兜底）
+├── SKILL.md                     # Agent 技能库入口规范
+├── README.md                    # 项目说明与模板索引
+├── web/                         # 纯前端实时海报工坊（14 版式 × 6 配色）
+│   ├── index.html
+│   ├── style.css
+│   └── app.js
+├── templates/                   # 17 套版式骨架（P01–P17 JSON + HTML）
+│   ├── schema.json
+│   ├── P01_type_hero.json/.html
+│   ├── ...
+│   ├── P14_gallery_frame.json/.html   # 美术馆留白画框型
+│   ├── P15_kinfolk_spread.json/.html  # Kinfolk 留白跨页型
+│   ├── P16_swiss_grid.json/.html      # 瑞士网格展陈型
+│   └── P17_editorial_cover.json/.html # 极简大刊封面型
+├── pipeline/                    # 命令行自动匹配与渲染流水线
+│   ├── analyze.py               # 照片 → 标签（MediaPipe，支持手动兜底）
+│   ├── match.py                 # 标签 → Top N 模板匹配
+│   ├── fill.py                  # 文案填充
 │   ├── render.py                # HTML → PNG（Playwright）
+│   ├── run.py                   # 一键串联入口
 │   └── requirements.txt
-├── runtime/
-│   ├── slot_rules.md            # 文案填充规则（口语化、不堆排比）
-│   └── palette.json             # 配色 role 词典
-└── examples/
-    └── README.md
+└── runtime/                     # 美学、排版、文案与配色知识库
+    ├── aesthetics_guide.md      # 杂志级人像光影与高级留白指南
+    ├── typography_rules.md      # 字体字重与构图铁律
+    ├── slot_rules.md            # 文案填充规则
+    └── palette.json             # 配色 role 词典
 ```
 
-## 6 个 MVP 模板
+## 模板总览（17 套）
 
-| ID | 名称 | 适配景别 | 适配表情/场景 |
+| ID | 名称 | 风格亮点 | 适配场景 |
 |---|---|---|---|
-| P01 | 大字压图型 | 特写/半身 | 大笑 · 综艺/年会 |
-| P02 | 主体英雄型 | 半身/全身 | 沉稳微笑 · 盛典/发布 |
-| P03 | 分栏编辑型 | 半身 | 专注柔和 · 访谈/专题 |
-| P04 | 中轴仪式型 | 全身/半身 | 端庄微笑 · 婚礼/盛典 |
-| P05 | 极简留白型 | 特写/侧脸 | 沉静 · 品牌/高级感 |
-| P06 | 斜切动感型 | 全身动作 | 张开双臂 · 商业/发布会 |
+| **P14** | **美术馆留白画框型** | 暖白宣纸底 + 14% 呼吸边距 + 0.5px 细线 + 展陈编号 | 品牌 / 访谈 / 高端形象 |
+| **P15** | **Kinfolk 留白跨页型** | 左 56% 纯净负空间 + 右 40% 竖框人像 | 横版宣传 / 专栏人物 |
+| **P16** | **瑞士网格展陈型** | 精密细线网格 + 侧栏信息 + 建筑秩序感 | 发布会 / 个人品牌 |
+| **P17** | **极简大刊封面型** | 通栏刊头 + 底部双侧锚点 + 绝不压脸 | 杂志封面 / 盛典 |
+| P01 | 大字压图型 | 强视觉张力大标题 | 综艺 / 年会 |
+| P02 | 主体英雄型 | 稳重半身/全身英雄构图 | 盛典 / 发布 |
+| P03 | 分栏编辑型 | 杂志内页分栏叙事 | 访谈 / 专题 |
+| P04 | 中轴仪式型 | 端庄对称仪式感 | 婚礼 / 盛典 |
+| P05 | 极简留白型 | 暖白克制留白 | 品牌 / 高级感 |
+| P06 | 斜切动感型 | 动感几何斜切 | 商业 / 发布会 |
+| P07 | 原生黑底极简型 | 深邃黑底满铺 | 品牌 / 盛典 |
+| P08 | 新中式竖排大字型 | 竖排粗衬线 + 东方气韵 | 新中式婚礼 / 访谈 |
+| P09 | 回字边框标签型 | 画框四角标记 + 电影感 | 杂志封面 / 稳重 |
+| P10 | 粗黑手写张力型 | 粗黑体 + 毛笔金句 | 商业发布 / 年轻化 |
+| P11 | 酒红大刊压字型 | 醇厚酒红暖调大刊 | 婚礼 / 盛典 |
+| P12 | 酒红新中式竖排型 | 酒红暖调 + 竖排标题 | 婚礼 / 晚宴 |
+| P13 | 时尚大刊压字型 | 经典黑金杂志压字 | 盛典 / 品牌 |
 
 ## 快速开始
 
+### 方式一：打开纯前端 Web 海报工坊（推荐，零依赖）
+
 ```bash
-cd host-poster-kit
+cd web
+python3 -m http.server 8899
+# 浏览器打开 http://localhost:8899
+```
+
+### 方式二：命令行一键匹配与出图
+
+```bash
 pip install -r pipeline/requirements.txt
 playwright install chromium
+
+python3 pipeline/run.py your_photo.jpg \
+  --shot half --expression calm --scene brand \
+  --name "彩龙" --role "省级媒体主持人 · 商业主持" \
+  --event "2026 品牌盛典" --outdir output/
 ```
 
-**第 1 步：识别照片**
+## 字体与许可
 
-```bash
-python pipeline/analyze.py your_photo.jpg --out tags.json
-```
-
-没有装 MediaPipe 也能用 —— 手动指定：
-
-```bash
-python pipeline/analyze.py your_photo.jpg --shot half --expression smile --scene gala --out tags.json
-```
-
-**第 2 步：匹配模板**
-
-```bash
-python pipeline/match.py tags.json --top 3
-```
-
-**第 3 步：填文案 + 出图**
-
-```bash
-python pipeline/fill.py tags.json --name "彩龙" --role "商业主持 · 婚礼主持" --event "2026 品牌盛典" --out slots.json
-python pipeline/render.py slots.json your_photo.jpg --outdir output/
-```
-
-一键跑全流程（推荐）：
-
-```bash
-python pipeline/run.py your_photo.jpg --shot half --expression smile --scene gala \
-  --name "彩龙" --role "商业主持 · 婚礼主持" --event "2026 品牌盛典" --outdir output/
-```
-
-输出 `output/` 下 3 张 PNG，挑一张发给客户。
-
-## 标签词典
-
-| 维度 | 取值 |
-|---|---|
-| shot（景别） | `closeup` / `half` / `full` |
-| expression（表情） | `smile` / `laugh` / `calm` / `focused` |
-| pose（姿态） | `open_arms` / `stand` / `seated` |
-| scene（场景） | `variety` / `gala` / `interview` / `wedding` / `brand` / `launch` |
-
-## 字体
-
-模板使用免费商用字体：`Noto Sans SC`（思源黑体）、`Noto Serif SC`（思源宋体），SIL OFL 许可。
-未安装时按系统 fallback 渲染（PingFang SC / Songti SC），不影响版式。
-
-## 阶段路线
-
-- **阶段 1（当前）**：6 个精标模板，手动标签兜底，跑通全流程
-- **阶段 2**：RAP 式半自动反渲染，扩容到 30-50 个模板
-- **阶段 3**：封装成技能，发图即出海报
-
-## 版权声明
-
-本仓库代码采用 MIT 许可。模板中的版式坐标为原创抽象骨架，不复制任何具体海报作品。
-用户自行提供的照片版权归用户所有；生成海报的商用授权由用户自行确认。
+- 免费商用字体：`Noto Sans SC`（思源黑体）、`Noto Serif SC`（思源宋体）、`Ma Shan Zheng`（马善政楷书），均为 SIL OFL 开源许可；离线时自动回退系统字体。
+- 本仓库代码与抽象版式骨架采用 MIT 许可开源。
